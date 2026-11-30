@@ -211,10 +211,10 @@ function show(content){
     <div class="row">
       <button id="gp">📡 My GPS</button>
       <button id="rp" class="${report?'on':''}">${report?'Tap map…':'🚨 Report'}</button>
-      <button id="bl" class="pri">Block nearest</button>
-      <button id="rs">Reset</button>
+      <button id="bl" class="pri">🚫 Block nearest</button>
+      <button id="rs">🔄 Reset</button>
     </div>
-    <p style="font-size:12px">Tap the map to move yourself · Zoom out to view Jatinangor-Bandung corridor.</p>`;
+    <p style="font-size:12px">Klik pada map untuk set lokasi</p>`;
 
   document.getElementById("gp").onclick=()=>{
     if(!navigator.geolocation){alert("GPS is not supported by this browser.");return;}
