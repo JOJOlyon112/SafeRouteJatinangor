@@ -211,7 +211,7 @@ function show(content){
     <div class="row">
       <button id="gp">📡 My GPS</button>
       <button id="rp" class="${report?'on':''}">${report?'Tap map…':'🚨 Report'}</button>
-      <button id="bl" class="pri">🚫 Block nearest</button>
+      <button id="bl" class="pri">🚫 Block near</button>
       <button id="rs">🔄 Reset</button>
     </div>
     <p style="font-size:12px">Klik pada map untuk set lokasi</p>`;
@@ -248,10 +248,10 @@ function updateCard(best,alternatives,m,min){
   const distance=m>=1000?(m/1000).toFixed(2)+" km":m+" m";
   let content=`
     <h2>📍 ${best.t.n}</h2>
-    <p>${distance} · ${min} min walk · Crowd: ${best.t.c}</p>
+    <p>${distance} · ${min} menit jalan · Crowd: ${best.t.c}</p>
     <p class="ok">Next: ${best.t.v} · ${best.t.seats} seats</p>`;
   if(alternatives.length){
-    content+=`<p>${alternatives.length} other reachable terminal(s) available.</p>`;
+    content+=`<p>${alternatives.length} terminal dapat ditemui</p>`;
   }
   show(content);
 }
@@ -365,7 +365,7 @@ async function draw(){
     // Keep the temporary connector but label it honestly.
     show(`
       <h2>📍 ${best.t.n}</h2>
-      <p>${Math.round(best.distance)} m · ${Math.max(1,Math.round(best.duration/60))} min walk</p>
+      <p>${Math.round(best.distance)} m · ${Math.max(1,Math.round(best.duration/60))} menit jalan</p>
       <p class="warn">Detailed route geometry unavailable. Dashed line is a direct connector, not a walking path.</p>
     `);
   }
