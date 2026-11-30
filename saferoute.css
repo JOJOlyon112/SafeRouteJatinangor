@@ -1,0 +1,210 @@
+:root {
+  --bg: #0b1220;
+  --card: #121c30;
+  --tx: #e8f0ff;
+  --mu: #8da0c0;
+  --g: #2cff9a;
+  --b: #38bdf8;
+  --y: #facc15;
+  --r: #ff3b4e;
+  --o: #ff8a3d;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  background: var(--bg);
+  color: var(--tx);
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+header {
+  padding: 10px 14px;
+  padding-top: max(10px, env(safe-area-inset-top));
+  font-weight: 700;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+header span {
+  color: var(--g);
+}
+
+header small {
+  color: var(--mu);
+  font-weight: 400;
+}
+
+#map {
+  flex: 1;
+  min-height: 0;
+  background: var(--bg);
+}
+
+.leaflet-tile-pane {
+  filter: invert(1) hue-rotate(180deg) brightness(0.85) contrast(0.9) saturate(0.7);
+}
+
+#coordinates{
+  position:absolute;
+  top:65px;
+  left:10px;
+  z-index:1000;
+  background:#121c30ee;
+  color:#e8f0ff;
+  padding:9px 12px;
+  border:1px solid #38bdf8;
+  border-radius:10px;
+  font-size:12px;
+  pointer-events:none;
+}
+
+#card {
+  background: var(--card);
+  border-radius: 18px 18px 0 0;
+  padding: 14px;
+  padding-bottom: max(14px, env(safe-area-inset-bottom));
+  box-shadow: 0 -6px 24px #0008;
+  position: relative;
+  z-index: 1000;
+  max-height: 42%;
+  overflow-y: auto;
+}
+
+#card h2 {
+  margin: 0 0 4px;
+  font-size: 17px;
+}
+
+#card p {
+  margin: 5px 0;
+  color: var(--mu);
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.row {
+  display: flex;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+button {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  border-radius: 12px;
+  padding: 11px 4px;
+  font-size: 12px;
+  font-weight: 600;
+  background: #1f2d4a;
+  color: var(--tx);
+  cursor: pointer;
+}
+
+button:active {
+  opacity: 0.75;
+}
+
+button.on {
+  background: var(--r);
+}
+
+button.pri {
+  background: var(--g);
+  color: #04210f;
+}
+
+.warn {
+  color: var(--y) !important;
+}
+
+.ok {
+  color: var(--g) !important;
+}
+
+.pin {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 2.5px solid #fff;
+  box-shadow: 0 0 10px currentColor;
+}
+
+.me {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--b);
+  border: 3px solid #fff;
+  box-shadow: 0 0 0 0 #38bdf8aa;
+  animation: p 1.6s infinite;
+}
+
+@keyframes p {
+  to {
+    box-shadow: 0 0 0 22px #38bdf800;
+  }
+}
+
+.zl {
+  background: #0009;
+  color: #fff;
+  border: 0;
+  font-size: 11px;
+  padding: 2px 6px;
+}
+
+.leaflet-tooltip.zl:before {
+  display: none;
+}
+
+.tl {
+  background: #0b1220cc;
+  color: #e8f0ff;
+  border: 0;
+  font-size: 11px;
+  padding: 1px 5px;
+}
+
+.status {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin-right: 5px;
+  background: var(--g);
+}
+
+.status.loading {
+  background: var(--y);
+  animation: pulse 0.8s infinite alternate;
+}
+
+.status.error {
+  background: var(--r);
+}
+
+@keyframes pulse {
+  to {
+    opacity: 0.3;
+  }
+}
+
+@media (max-width: 480px) {
+  button {
+    font-size: 11px;
+  }
+}
