@@ -51,7 +51,7 @@ const T = [
 // 2. APPLICATION STATE
 const base = [];
 let Z = [];
-let me = {la:-6.9320,lo:107.7675};
+let me = {la:-6.9309424,lo:107.7686691};
 let report = false;
 let routeLine = null;
 let routeReq = 0;
@@ -65,7 +65,7 @@ function updateCoordinates(){
 }
 
 // 3. MAP
-const map = L.map("map",{zoomControl:false}).setView([-6.925,107.685],11);
+const map = L.map("map",{zoomControl:false}).setView([-6.9339562,107.7700746],14);
 L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{
   maxZoom:19,attribution:"© OpenStreetMap contributors"
 }).addTo(map);
